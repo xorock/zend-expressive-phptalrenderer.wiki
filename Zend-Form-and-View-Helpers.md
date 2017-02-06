@@ -115,7 +115,8 @@ public function __invoke(
     return new HtmlResponse($this->template->render('example::form', [
         'form' => $this->form,
         'manager' => $this->pluginManager,
-        // 'renderer' => $this->pluginManager->getRenderer() // You can also pass whole renderer
+        // You can also pass whole renderer
+        // 'renderer' => $this->pluginManager->getRenderer()
     ]));
 }
 ```
