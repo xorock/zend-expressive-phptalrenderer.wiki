@@ -114,7 +114,8 @@ public function __invoke(
 ) {
     return new HtmlResponse($this->template->render('example::form', [
         'form' => $this->form,
-        'manager' => $this->pluginManager
+        'manager' => $this->pluginManager,
+        // 'renderer' => $this->pluginManager->getRenderer() // You can also pass whole renderer
     ]));
 }
 ```
@@ -124,8 +125,9 @@ public function __invoke(
 ```html
 <tal:block metal:fill-slot="content">
     ${structure php: manager.get('form').render(form)}
+    ${structure php: renderer.form(form)}
 </tal:block>
 ```
 
 HelperPluginManager will search for key `form` inside registered  Service Manager (`manager.get('form')`), 
-then Zend\Form\View\Helper\Form::render method will display the entire form.
+then Zend\Form\View\Helper\Form::render method will display the entire form. When renderer is passed, it will call magic __call and proxy to HelperPluginManager.
